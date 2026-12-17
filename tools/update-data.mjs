@@ -57,7 +57,7 @@ async function singles(cat) {
   const cards = [];
   for (const { groupId, name: set } of await tcgcsv(`${cat}/groups`))
     for (const p of await tcgcsv(`${cat}/${groupId}/products`)) {
-      const data = Object.fromEntries(p.extendedData.map((e) => [e.name, e.value]));
+      const data = Object.fromEntries((p.extendedData ?? []).map((e) => [e.name, e.value]));
       if (data.Number || data.Rarity) cards.push({ id: p.productId, name: p.name, set, data });
     }
   return cards;

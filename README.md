@@ -51,6 +51,8 @@ PipSort runs only on `store.tcgplayer.com` and `sellerportal.tcgplayer.com`. It 
 | GitHub | Downloads the card list | About once a day |
 | Scryfall | Sends the product ID of a Magic card that isn't in the list | Only when you view one |
 
+Full details are in the [privacy policy](PRIVACY.md).
+
 <details>
 <summary><b>How it works</b></summary>
 

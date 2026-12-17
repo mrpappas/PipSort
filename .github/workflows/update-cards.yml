@@ -1,0 +1,58 @@
+# Rebuilds the card list every day and publishes it on the "data" branch,
+# where installed copies of PipSort pick it up.
+name: Update cards
+
+on:
+  schedule:
+    - cron: '37 21 * * *' # daily, 21:37 UTC
+  workflow_dispatch: # the "Run workflow" button
+  push:
+    branches: [main]
+    paths: ['tools/**', 'extension/magic.js', '.github/workflows/update-cards.yml']
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: update-cards
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Start from the last published list
+        run: |
+          if git fetch --depth 1 origin data; then
+            git show FETCH_HEAD:cards.json > extension/data/cards.json
+          fi
+
+      - name: Build the card list
+        run: node tools/update-data.mjs
+
+      # One commit, replaced each time, so the repo doesn't grow by a copy of the list every day.
+      - name: Publish
+        run: |
+          mkdir /tmp/out
+          cp extension/data/cards.json /tmp/out/
+          jq -c '{updated, version}' extension/data/cards.json > /tmp/out/version.json
+          cd /tmp/out
+          git init -q -b data
+          git add .
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -qm "Card list $(jq -r .version version.json)"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}" data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      # GitHub pauses schedules in repos with no recent activity; this keeps it on.
+      - name: Keep the schedule active
+        if: always()
+        run: gh workflow enable update-cards.yml --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

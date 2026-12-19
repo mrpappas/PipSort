@@ -35,12 +35,9 @@ A gray `?` means there's no color on file, which is normal for tokens, art cards
 
 ## Install
 
-Works in Chrome, Edge and Brave. A Chrome Web Store version is planned. Until then:
+**[Get PipSort on the Chrome Web Store](https://chromewebstore.google.com/detail/pipsort-card-colors-for-s/pjebinfhmbjimbkeliogkngcefnpkkmm)**, then open an order.
 
-1. [Download PipSort](https://github.com/mrpappas/PipSort/archive/refs/heads/main.zip) and unzip it somewhere it can stay.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and pick the `extension` folder.
-4. Open an order.
+Works in Chrome, Edge and Brave. In Edge, choose **Allow extensions from other stores** when asked.
 
 ## Privacy
 
